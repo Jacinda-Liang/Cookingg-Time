@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://mr3qwpibdvol"]
+
+[ext_resource type="Script" uid="uid://c1i73b7wlm1jv" path="res://Customer.gd" id="1_r8ta2"]
+[ext_resource type="Texture2D" uid="uid://crly3k8wv7wx4" path="res://src/items/Eater1.png" id="2_f7asb"]
+[ext_resource type="Texture2D" uid="uid://cg55osoc3tbxl" path="res://src/items/MESSAGE!!!.png" id="3_co351"]
+[ext_resource type="Texture2D" uid="uid://c35gn4tcbucv7" path="res://src/items/AMAZINGfruitsalad.png" id="4_gn8fi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_co351"]
+bg_color = Color(1, 0.49604, 0.177531, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn8fi"]
+bg_color = Color(0.588648, 1, 0.532826, 1)
+
+[node name="Bobo" type="Node2D"]
+script = ExtResource("1_r8ta2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+texture = ExtResource("2_f7asb")
+
+[node name="Message" type="Sprite2D" parent="."]
+position = Vector2(0, -23)
+texture = ExtResource("3_co351")
+
+[node name="Order" type="Sprite2D" parent="Message"]
+unique_name_in_owner = true
+texture = ExtResource("4_gn8fi")
+
+[node name="AngerBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(32, 0)
+offset_left = -16.0
+offset_top = -11.0
+offset_right = 16.0
+offset_bottom = -10.0
+theme_override_styles/background = SubResource("StyleBoxFlat_co351")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gn8fi")
+max_value = 30.0
+value = 30.0
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 30.0
+one_shot = true
